@@ -2,3 +2,5 @@ fastapi
 uvicorn
 pydantic
 aiosqlite
+sqlalchemy
+alembic

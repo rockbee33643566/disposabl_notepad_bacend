@@ -35,6 +35,12 @@ async def add_user(user: user.CreateUserPost) -> int:
         await cursor.execute("SELECT id FROM users WHERE hash=?", (user.hash,))
         row = await cursor.fetchone()
 
+    if row is None:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Не удалось получить идентификатор пользователя после добавления.",
+        )
+
     return row["id"]
 
 
@@ -88,8 +94,14 @@ async def create_message(message: message.MessageSend, sender_id: int) -> int:
                 message.used_notepad,
             ),
         )
+        if cursor.rowcount is None:
+            logger.error("Не удалось вставить сообщение в базу данных")
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Не удалось вставить сообщение в базу данных.",
+            )
 
-        return cursor.lastrowid
+        return cursor.lastrowid  # type: ignore
 
 
 async def get_messages(user_id: int) -> message.MessagesGet:
@@ -111,7 +123,7 @@ async def get_messages(user_id: int) -> message.MessagesGet:
         )
         messages = await cursor.fetchall()
 
-    return message.MessagesGet(messages=[dict(i) for i in messages])
+    return message.MessagesGet(messages=[message.Message(**dict(i)) for i in messages])
 
 
 async def read_messages(recipient_id: int) -> None:

@@ -2,10 +2,12 @@ import asyncio
 
 import uvicorn
 
-from bacend import app, database
+from bacend import database
+from bacend.api import app
 from bacend.logger import get_logger
 
 logger = get_logger(__name__)
+
 
 async def main() -> None:
     port = 8000
@@ -17,5 +19,6 @@ async def main() -> None:
     server = uvicorn.Server(config)
     await server.serve()
 
-if __name__ == "__main__": 
+
+if __name__ == "__main__":
     asyncio.run(main())

@@ -1,16 +1,16 @@
 from fastapi import FastAPI, HTTPException, status
 
+from .logger import get_logger
 from .schemas import message, user
 from .utl import (
     add_user,
-    is_user_exists,
     authentication,
     create_message,
     delete_read_messages,
     get_messages,
+    is_user_exists,
     read_messages,
 )
-from .logger import get_logger
 
 logger = get_logger(__name__)
 
@@ -62,6 +62,8 @@ async def check_messages(user_hash: str) -> message.MessagesGet:
 
     await read_messages(recipient_id=user_id)
     await delete_read_messages()
-    logger.info("Получено и удалено %s сообщений для id=%s", len(messages.messages), user_id)
+    logger.info(
+        "Получено и удалено %s сообщений для id=%s", len(messages.messages), user_id
+    )
 
     return messages

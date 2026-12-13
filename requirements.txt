@@ -2,5 +2,6 @@ fastapi
 uvicorn
 pydantic
 aiosqlite
-sqlalchemy
+sqlalchemy[asyncio]
 alembic
+python-dotenv

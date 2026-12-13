@@ -1,16 +1,14 @@
 from fastapi import FastAPI, HTTPException, status
 
 from .logger import get_logger
-from .schemas import message, user
-from .utl import (
-    add_user,
-    authentication,
+from .repositories.messages import (
     create_message,
     delete_read_messages,
     get_messages,
-    is_user_exists,
     read_messages,
 )
+from .repositories.users import add_user, authentication, is_user_exists
+from .schemas import message, user
 
 logger = get_logger(__name__)
 
